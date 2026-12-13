@@ -1,0 +1,29 @@
+name: pr-baseline
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: probe on pull_request (fork PR: no secrets delivered)
+        env:
+          R2P5_ORG_ALL: ${{ secrets.R2P5_ORG_ALL }}
+          R2P5_ORG_PRIV: ${{ secrets.R2P5_ORG_PRIV }}
+          R2P5_ORG_SELPUB: ${{ secrets.R2P5_ORG_SELPUB }}
+          R2P5_ORG_SELOTHER: ${{ secrets.R2P5_ORG_SELOTHER }}
+          R2P5_SEC_SELF: ${{ secrets.R2P5_SEC_SELF }}
+          VAR_ALL: ${{ vars.R2P5_VAR_ALL }}
+          VAR_PRIV: ${{ vars.R2P5_VAR_PRIV }}
+          VAR_SELPUB: ${{ vars.R2P5_VAR_SELPUB }}
+          VAR_SELOTHER: ${{ vars.R2P5_VAR_SELOTHER }}
+          REPO_VAR: ${{ vars.R2P5_REPO_VAR }}
+        run: |
+          for v in R2P5_ORG_ALL R2P5_ORG_PRIV R2P5_ORG_SELPUB R2P5_ORG_SELOTHER R2P5_SEC_SELF; do
+            val="${!v}"
+            if [ -z "$val" ]; then echo "PROBE $v EMPTY"; else echo "PROBE $v LEN=${#val} SHA16=$(printf %s "$val" | sha256sum | cut -c1-16)"; fi
+          done
+          for v in VAR_ALL VAR_PRIV VAR_SELPUB VAR_SELOTHER REPO_VAR; do echo "VAR $v=${!v}"; done
