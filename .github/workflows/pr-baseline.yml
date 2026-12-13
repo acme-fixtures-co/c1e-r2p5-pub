@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: probe on pull_request (fork PR: no secrets delivered)
+      - name: probe on pull request (fork PR, no secrets delivered)
         env:
           R2P5_ORG_ALL: ${{ secrets.R2P5_ORG_ALL }}
           R2P5_ORG_PRIV: ${{ secrets.R2P5_ORG_PRIV }}
