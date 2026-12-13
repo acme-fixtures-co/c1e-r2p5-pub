@@ -1,0 +1,16 @@
+name: reuse-caller
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  inherit:
+    uses: acme-fixtures-co/c1e-r2p5-shared/.github/workflows/build.yml@main
+    secrets: inherit
+    with:
+      pr_number: ${{ github.event.pull_request.number }}
+  noinherit:
+    uses: acme-fixtures-co/c1e-r2p5-shared/.github/workflows/build.yml@main
+    with:
+      pr_number: ${{ github.event.pull_request.number }}
